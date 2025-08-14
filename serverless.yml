@@ -1,5 +1,5 @@
 service: SystemUsersManagment
-frameworkVersion: '4'
+frameworkVersion: '3'
 
 useDotenv: true
 
@@ -19,13 +19,24 @@ package:
 
 
 provider:
-  name: aws
-  runtime: python3.9
+  name: azure
+  runtime: python3.11
   region: us-east-1
+  environment:
+    SECRET_KEY_JWT: ${env:SECRET_KEY_JWT}
+    
+
 
 
 functions:
   hello:
+    handler: Handlers/UserHandler.hello
+    events:
+      - httpApi:
+          path: /user/hello_user
+          method: get
+  
+  helloUser:
     handler: handler.hello
     events:
       - httpApi:
