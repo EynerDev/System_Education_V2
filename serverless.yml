@@ -19,11 +19,9 @@ package:
 
 
 provider:
-  name: azure
+  name: 
   runtime: python3.11
   region: us-east-1
-  environment:
-    SECRET_KEY_JWT: ${env:SECRET_KEY_JWT}
     
 
 
